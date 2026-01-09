@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ArrowRight, Star, Moon, Brain, Utensils, Zap, ShieldCheck, Github } from 'lucide-react';
+import { Check, ArrowRight, Star, Moon, Brain, Utensils, Zap, ShieldCheck, Github, Microscope, Activity, Puzzle, Layers } from 'lucide-react';
 
 interface LandingPageProps {
   onGetStarted: () => void;
@@ -19,7 +19,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             Take your life to the <span className="text-teal-300">next level</span> together.
           </h1>
           <p className="text-xl text-teal-100 mb-10 max-w-2xl mx-auto">
-            Stop putting off tasks, master your emotions, and wake up energized. A community-driven system for personal growth.
+            Stop putting off tasks, master your emotions, and wake up energized. A community-driven system built on behavioral psychology.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button 
@@ -29,7 +29,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 Start Your Journey Now <ArrowRight size={20} />
             </button>
             <a 
-                href="#"
+                href="https://github.com/IntarsO/Ascend-"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-teal-800 hover:bg-teal-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 flex items-center justify-center gap-2"
             >
                 <Github size={20} /> View on GitHub
@@ -39,17 +41,72 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
         </div>
       </header>
 
+      {/* Science & Methodology Section (New) */}
+      <section className="py-20 px-6 bg-white border-b border-slate-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-teal-600 font-bold uppercase tracking-wider text-sm">Our Methodology</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-6">Real science. Real habits. Real change.</h2>
+            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+              We combine behavioral psychology, neuroscience, and habit science to create tools that work with your brain, not against it. Our approach is grounded in proven methods like CBT, executive function research, and dopamine regulation.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center text-blue-600 mb-4">
+                <Brain size={24} />
+              </div>
+              <h3 className="font-bold text-lg text-slate-900 mb-2">CBT & Reframing</h3>
+              <p className="text-sm text-slate-600">
+                Based on Cognitive Behavioral Therapy. We help you catch negative thought spirals ("I can't do this") and reframe them into neutral, actionable steps.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center text-purple-600 mb-4">
+                <Puzzle size={24} />
+              </div>
+              <h3 className="font-bold text-lg text-slate-900 mb-2">Executive Function</h3>
+              <p className="text-sm text-slate-600">
+                Designed for ADHD and busy minds. We externalize working memory and break big goals into micro-steps to lower the activation energy needed to start.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="bg-yellow-100 w-12 h-12 rounded-lg flex items-center justify-center text-yellow-600 mb-4">
+                <Activity size={24} />
+              </div>
+              <h3 className="font-bold text-lg text-slate-900 mb-2">Dopamine Regulation</h3>
+              <p className="text-sm text-slate-600">
+                Leveraging neuroscience to create "small wins." We gamify the process to trigger motivation chemicals *during* the work, not just after.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="bg-green-100 w-12 h-12 rounded-lg flex items-center justify-center text-green-600 mb-4">
+                <Layers size={24} />
+              </div>
+              <h3 className="font-bold text-lg text-slate-900 mb-2">Habit Stacking</h3>
+              <p className="text-sm text-slate-600">
+                Inspired by *Atomic Habits*. We use implementation intentions and environmental design to make good habits the path of least resistance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Procrastination Section */}
       <section className="py-20 px-6 max-w-5xl mx-auto">
         <div className="flex flex-col md:flex-row gap-12 items-center">
           <div className="flex-1">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Let’s face it... Procrastination is not laziness.</h2>
             <p className="text-lg text-slate-600 mb-6">
-              It is the act of delaying tasks or decisions. Beating it requires self-awareness and strategy.
+              It is the act of delaying tasks or decisions often due to emotional regulation failure. Beating it requires self-awareness.
             </p>
             <div className="space-y-4">
               <div className="flex gap-3">
-                <div className="bg-teal-100 p-2 rounded-lg h-min text-teal-700"><Brain size={20} /></div>
+                <div className="bg-teal-100 p-2 rounded-lg h-min text-teal-700"><Microscope size={20} /></div>
                 <div>
                   <h3 className="font-semibold text-slate-800">Understand Root Causes</h3>
                   <p className="text-sm text-slate-600">Is it fear of failure? Overwhelm? Identify the trigger.</p>
@@ -59,7 +116,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 <div className="bg-teal-100 p-2 rounded-lg h-min text-teal-700"><Check size={20} /></div>
                 <div>
                   <h3 className="font-semibold text-slate-800">The Two-Minute Rule</h3>
-                  <p className="text-sm text-slate-600">If it takes less than 2 minutes, do it immediately.</p>
+                  <p className="text-sm text-slate-600">If it takes less than 2 minutes, do it immediately to reduce cognitive load.</p>
                 </div>
               </div>
               <div className="flex gap-3">

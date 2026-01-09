@@ -1,39 +1,56 @@
 import React, { useState } from 'react';
 import LandingPage from './components/LandingPage';
 import Dashboard from './components/Dashboard';
-import { UserState, FocusArea } from './types';
+import Onboarding from './components/Onboarding';
+import { UserState, FocusArea, UserProfile } from './types';
+
+type AppState = 'LANDING' | 'ONBOARDING' | 'DASHBOARD';
 
 function App() {
+  const [appState, setAppState] = useState<AppState>('LANDING');
   const [user, setUser] = useState<UserState | null>(null);
   
-  // In a real app, this would involve auth tokens and backend verification
-  // For this demo, we simulate a login flow
-  const handleGetStarted = () => {
-    // Determine a random initial focus based on common user needs or default to Procrastination
-    // In a real flow, this would be a selection screen
-    const demoUser: UserState = {
+  const handleStartOnboarding = () => {
+    setAppState('ONBOARDING');
+  };
+
+  const handleCompleteOnboarding = (profile: UserProfile) => {
+    setUser({
       hasAccess: true,
-      name: "Alex Johnson",
-      focusArea: FocusArea.PROCRASTINATION
-    };
-    setUser(demoUser);
+      profile: profile
+    });
+    setAppState('DASHBOARD');
   };
 
   const handleLogout = () => {
     setUser(null);
+    setAppState('LANDING');
   };
 
   const handleUpdateFocusArea = (newFocusArea: FocusArea) => {
     if (user) {
-      setUser({ ...user, focusArea: newFocusArea });
+      // Update the nested profile object
+      setUser({
+        ...user,
+        profile: {
+          ...user.profile,
+          focusArea: newFocusArea
+        }
+      });
     }
   };
 
   return (
     <div className="min-h-screen">
-      {!user ? (
-        <LandingPage onGetStarted={handleGetStarted} />
-      ) : (
+      {appState === 'LANDING' && (
+        <LandingPage onGetStarted={handleStartOnboarding} />
+      )}
+      
+      {appState === 'ONBOARDING' && (
+        <Onboarding onComplete={handleCompleteOnboarding} />
+      )}
+
+      {appState === 'DASHBOARD' && user && (
         <Dashboard 
           user={user} 
           onLogout={handleLogout} 
